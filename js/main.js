@@ -1082,5 +1082,13 @@
     safe('posts', () => renderPosts(posts));
     safe('gallery', () => renderGallery(gallery));
     observeReveal();
+    // 內容是後來才載入的，版面撐開後要重新捲到網址指定的區塊（LINE 圖文選單連結用）
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target) {
+      let touched = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((evt) => addEventListener(evt, () => { touched = true; }, { once: true, passive: true }));
+      const jump = () => { if (!touched) target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+      [0, 400, 1200, 2500, 4500].forEach((t) => setTimeout(jump, t));
+    }
   });
 })();
