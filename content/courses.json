@@ -7,18 +7,6 @@
       "image": "/images/uploads/bowl-candle.jpg",
       "sessions": [
         {
-          "date": "2026/12/6(日)",
-          "time": "10:00~17:30",
-          "location": "新北(實體)",
-          "status": ""
-        },
-        {
-          "date": "2027/1/9(六)",
-          "time": "10:00~17:30",
-          "location": "台中(實體)",
-          "status": ""
-        },
-        {
           "date": "2027/1/23(六)",
           "time": "10:00~17:30",
           "location": "新北(實體)",
@@ -75,20 +63,7 @@
       "category": "頌缽",
       "status": "即將開課",
       "image": "/images/uploads/518167_0.jpg",
-      "sessions": [
-        {
-          "date": "2026/11/15(日)~2026/11/16(一)",
-          "time": "10:00~17:00",
-          "location": "新北(實體)",
-          "status": ""
-        },
-        {
-          "date": "2026/11/21(六)~2026/11/22(日)",
-          "time": "10:00~17:00",
-          "location": "新北(實體)",
-          "status": ""
-        }
-      ],
+      "sessions": [],
       "duration": "兩天",
       "summary": "",
       "price": "26800",
