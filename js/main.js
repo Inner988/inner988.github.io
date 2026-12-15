@@ -1090,5 +1090,23 @@
       const jump = () => { if (!touched) target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
       [0, 400, 1200, 2500, 4500].forEach((t) => setTimeout(jump, t));
     }
+    // LINE 卡片連結：直接打開指定分類
+    //   ?course=bowl／reiki／case／tarot／all  → 課程介紹，自動選好分類
+    //   ?story=all／student／bowl／reiki／soul／tarot／case／pet → 打開「轉化故事」視窗的那個分類
+    safe('link', () => {
+      const p = new URLSearchParams(location.search);
+      const CAT = { bowl: '頌缽', reiki: '大地靈氣', soul: '靈魂藍圖', tarot: '塔羅', case: '個案', pet: '寵物', all: 'all', student: 'g-student' };
+      const course = CAT[p.get('course')] || p.get('course');
+      if (course) {
+        const chip = $(`[data-filter-group="courses"] [data-filter="${CSS.escape(course)}"]`);
+        if (chip && !chip.hidden) chip.click();
+        let touched = false;
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((evt) => addEventListener(evt, () => { touched = true; }, { once: true, passive: true }));
+        const jump = () => { if (!touched) $('#courses').scrollIntoView({ behavior: 'instant', block: 'start' }); };
+        [0, 400, 1200, 2500].forEach((t) => setTimeout(jump, t));
+      }
+      const story = CAT[p.get('story')] || p.get('story');
+      if (story && openStoriesHub) openStoriesHub(story);
+    });
   });
 })();
