@@ -1261,3 +1261,20 @@ dialog::backdrop { background: rgba(30, 24, 16, .7); backdrop-filter: blur(4px);
   .cart-lines img, .cart-thumb { width: 48px; height: 48px; }
   .cart-sub { grid-column: 2 / 4; text-align: left; min-width: 0; font-size: .9rem; }
 }
+
+/* ───────── 今日能量卡入口（首頁）───────── */
+.energy-invite { padding: clamp(56px, 8vw, 96px) 0; background: radial-gradient(ellipse at 30% 50%, #fff8ea, var(--cream) 60%, #efe6d6); position: relative; overflow: hidden; }
+.energy-inner { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 64px); max-width: 920px; }
+.energy-art { display: block; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.energy-art img { width: 100%; height: auto; display: block; filter: drop-shadow(0 22px 30px rgba(60, 40, 15, .18)); animation: energy-float 4.5s ease-in-out infinite; }
+.energy-art:hover { transform: rotate(-2deg) scale(1.03); }
+@keyframes energy-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.energy-text .section-title { margin-bottom: 14px; color: var(--bronze-deep); }
+.energy-text .lead { margin: 0 0 10px; }
+.energy-note { margin: 0 0 24px; color: var(--muted); line-height: 1.9; }
+.nav-energy { color: var(--bronze-deep) !important; font-weight: 600; }
+@media (max-width: 760px) {
+  .energy-inner { grid-template-columns: 1fr; text-align: center; }
+  .energy-art { width: min(250px, 70%); margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .energy-art img { animation: none; } }

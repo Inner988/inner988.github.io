@@ -212,6 +212,32 @@ collections:
           - { name: reiki, label: 大地靈氣, label_singular: 小卡, widget: list, required: false, summary: "{{fields.title}}", fields: *offerFields }
           - { name: soul, label: 靈魂藍圖, label_singular: 小卡, widget: list, required: false, summary: "{{fields.title}}", fields: *offerFields }
 
+  # ───────── 今日能量卡（網址：/energy-card.html）─────────
+  - name: energy-cards
+    label: 今日能量卡
+    files:
+      - name: energy-cards
+        label: 能量卡列表（每天每人抽一張；拖曳可調整順序，順序就是卡片編號）
+        file: content/energy-cards.json
+        format: json
+        fields:
+          - name: items
+            label: 能量卡
+            label_singular: 能量卡
+            widget: list
+            summary: "{{fields.suit}}｜{{fields.keyword}}"
+            fields:
+              - name: suit
+                label: 花色
+                widget: select
+                options: [聲音之卡, 大地之卡, 星辰之卡]
+                default: 聲音之卡
+                hint: "聲音之卡＝頌缽（金色頌缽圖）；大地之卡＝大地靈氣（嫩芽圖）；星辰之卡＝靈魂藍圖（星星圖）"
+              - { name: keyword, label: 關鍵字, widget: string, hint: "卡片中間的大字，建議 1～3 個字" }
+              - { name: message, label: 能量小語, widget: text, hint: "按 Enter 換行，卡片上就會照這樣分行；建議 3～4 行，每行不超過 13 個字" }
+              - { name: practice, label: 今日小練習, widget: text, required: false }
+              - { name: show, label: 放進牌堆, widget: boolean, default: true, hint: "關掉就不會被抽到（不用刪除）" }
+
   # ───────── 購物商城 ─────────
   - name: shop
     label: 購物商城
