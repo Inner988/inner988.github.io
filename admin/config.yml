@@ -61,8 +61,9 @@ collections:
               - name: status
                 label: 狀態
                 widget: select
-                options: [招生中, 即將開課, 已額滿, 已結束]
+                options: [招生中, 隨時可預約, 即將開課, 已額滿, 已結束, 不顯示]
                 default: 招生中
+                hint: "個案、療癒這類隨時都能約的，選「隨時可預約」；不想在課程上顯示任何狀態，選「不顯示」"
               - { name: image, label: 課程照片, widget: image, required: false }
               # 同一個課程開在不同日期、時間、地點時，在這裡多加一個場次就好，不用另外新增課程
               - name: sessions

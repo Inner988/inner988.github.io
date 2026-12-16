@@ -492,7 +492,9 @@
       .map((c, i) => ({ ...c, _i: i }))
       .sort((a, b) => ended(a) - ended(b) || a._i - b._i);
     const list = $('#course-list');
-    const badgeClass = (c) => (c.status === '已額滿' ? 'full' : c.status === '已結束' ? 'ended' : '');
+    const badgeClass = (c) => (c.status === '已額滿' ? 'full' : c.status === '已結束' ? 'ended' : c.status === '隨時可預約' ? 'open' : '');
+    // 後台選「不顯示」時，課程上不出現任何狀態標籤
+    const statusText = (c) => (c.status && c.status !== '不顯示' ? c.status : '');
     const metaHTML = (c) => [['時長', c.duration]]
       .filter(([, v]) => v).map(([k, v]) => `<li data-label="${k}">${esc(v)}</li>`).join('');
     // 上課場次：同一課程不同日期／時間／地點都放在 sessions；舊資料（單一日期、時間、地點）也照樣顯示
@@ -517,7 +519,7 @@
     list.innerHTML = items.map((c, i) => `
       <article class="course reveal${c.status === '已結束' ? ' is-ended' : ''}" data-cat="${esc(c.category)}" data-i="${i}">
         <div class="course-media">${c.image ? `<img src="${esc(img(c.image))}" alt="${esc(c.title)}" loading="lazy">` : ''}
-          ${c.status ? `<span class="badge ${badgeClass(c)}">${esc(c.status)}</span>` : ''}</div>
+          ${statusText(c) ? `<span class="badge ${badgeClass(c)}">${esc(statusText(c))}</span>` : ''}</div>
         <div class="course-body">
           <span class="course-cat">${esc(c.category)}</span>
           <h3>${esc(c.title)}</h3>
@@ -536,7 +538,7 @@
       const hasPrice = c.price || c.earlyPrice;
       openModal(`
         ${c.image ? `<img class="post-hero" src="${esc(img(c.image))}" alt="">` : ''}
-        <span class="post-date">${esc(c.category)}${c.status ? `　${esc(c.status)}` : ''}</span>
+        <span class="post-date">${esc(c.category)}${statusText(c) ? `　${esc(statusText(c))}` : ''}</span>
         <h2>${esc(c.title)}</h2>
         ${sessionsOf(c).length ? `<div class="course-when"><h3>${sessionsOf(c).length > 1 ? `上課場次（共 ${sessionsOf(c).length} 場）` : '上課時間與地點'}</h3>${sessionsHTML(c)}</div>` : ''}
         <ul class="course-meta">${metaHTML(c)}</ul>

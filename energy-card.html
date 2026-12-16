@@ -344,11 +344,26 @@
       stage.appendChild(s); setTimeout(() => s.remove(), 1400);
     }
   }
+  // 卡面高度固定；手機字體放大或訊息較長時，先把圖縮小、再把字縮小，讓整段話都放得下
+  function fitFace() {
+    const f = $('#face'), m = f.querySelector('.msg'), a = f.querySelector('.art'), k = f.querySelector('.kw');
+    if (!m) return;
+    m.style.fontSize = ''; m.style.lineHeight = ''; a.style.width = a.style.height = ''; a.style.margin = ''; k.style.fontSize = '';
+    let art = 132, fs = parseFloat(getComputedStyle(m).fontSize), kw = parseFloat(getComputedStyle(k).fontSize);
+    for (let n = 0; n < 30 && f.scrollHeight > f.clientHeight + 1; n++) {
+      if (art > 88) { art -= 8; a.style.width = a.style.height = art + 'px'; a.style.margin = '2px 0 0'; }
+      else if (fs > 11) { fs *= 0.94; m.style.fontSize = fs + 'px'; m.style.lineHeight = '1.65'; if (kw > 24) { kw *= 0.95; k.style.fontSize = kw + 'px'; } }
+      else break;
+    }
+  }
+  addEventListener('resize', () => { if ($('#face').firstChild) fitFace(); });
   function reveal(i, animate = true) {
     const c = CARDS[i];
     const card = $('#card');
     card.className = `card ${c.s}`;
     $('#face').innerHTML = faceHTML(c, i);
+    fitFace();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFace);
     $('#detail').className = `detail ${c.s}`;
     $('#detail').innerHTML = detailHTML(c);
     $('#deck').classList.add('gone'); $('#hint').style.visibility = 'hidden';
