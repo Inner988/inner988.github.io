@@ -1068,10 +1068,28 @@
     update();
   }
 
+  /* ---------- 節日祝福：有圖片才顯示；填了自動下架日期，過了那天就不顯示 ---------- */
+  function renderGreeting(d) {
+    const sec = $('#greeting');
+    if (!sec) return;
+    const parseDay = (s) => {
+      const m = String(s || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+      return m ? new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59) : null;
+    };
+    const until = parseDay(d.until);
+    const on = !!d.image && !(until && new Date() > until);
+    sec.hidden = !on;
+    if (!on) { $('#greeting-frame').innerHTML = ''; return; }
+    const alt = d.alt || '節日祝福';
+    const pic = `<img src="${esc(img(d.image))}" alt="${esc(alt)}" loading="eager">`;
+    $('#greeting-frame').innerHTML = d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">${pic}</a>` : pic;
+  }
+
   setupUI();
-  Promise.all(['site', 'events', 'courses', 'shop', 'shop-settings', 'stories', 'posts', 'gallery', 'soul', 'tarot', 'offers'].map(loadJSON)).then(([site, events, courses, shop, shopSettings, stories, posts, gallery, soul, tarot, offers]) => {
+  Promise.all(['site', 'events', 'courses', 'shop', 'shop-settings', 'stories', 'posts', 'gallery', 'soul', 'tarot', 'offers', 'greeting'].map(loadJSON)).then(([site, events, courses, shop, shopSettings, stories, posts, gallery, soul, tarot, offers, greeting]) => {
     // 每個區塊各自執行：某一區出錯（例如檔案只更新了一半）時，其他區塊照常顯示，不會整頁空白
     const safe = (name, fn) => { try { fn(); } catch (err) { console.error(`[${name}] 顯示失敗：`, err); } };
+    safe('greeting', () => renderGreeting(greeting || {}));
     safe('site', () => renderSite(site));
     safe('soul', () => renderSoul(soul));
     safe('tarot', () => renderTarot(tarot));

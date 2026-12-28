@@ -10,6 +10,21 @@ media_folder: images/uploads
 public_folder: /images/uploads
 
 collections:
+  # ───────── 節日祝福 ─────────
+  # 有放祝福圖片時，首頁最上方大圖下面就會出現；把圖片移除（或過了結束日期）就自動隱藏
+  - name: greeting
+    label: 節日祝福
+    files:
+      - name: greeting
+        label: 節日祝福圖（放圖片就顯示，移除圖片就隱藏）
+        file: content/greeting.json
+        format: json
+        fields:
+          - { name: image, label: 祝福圖片, widget: image, required: false, hint: "放上圖片，首頁就會顯示；按「移除」把圖片拿掉，首頁就不顯示。圖片會完整顯示，不會被裁切" }
+          - { name: alt, label: 圖片說明（可不填）, widget: string, required: false, hint: "例：聖誕快樂。給看不到圖片的人或搜尋引擎看的文字" }
+          - { name: until, label: 自動下架日期（可不填）, widget: string, required: false, hint: "例：2027/1/5。過了這一天就自動不顯示，不用記得回來刪；不填就一直顯示到移除圖片為止" }
+          - { name: link, label: 點圖片要開啟的網址（可不填）, widget: string, required: false, hint: "例：活動報名表單。不填時點圖片沒有動作" }
+
   # ───────── 最新活動 ─────────
   - name: events
     label: 最新活動

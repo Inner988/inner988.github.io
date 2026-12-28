@@ -1279,3 +1279,9 @@ dialog::backdrop { background: rgba(30, 24, 16, .7); backdrop-filter: blur(4px);
   .energy-art { width: min(250px, 70%); margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .energy-art img { animation: none; } }
+/* ---------- 節日祝福：首頁大圖下方，圖片完整置中顯示 ---------- */
+.greeting { padding: clamp(36px, 6vw, 64px) 0; background: radial-gradient(ellipse at 50% 0%, #fff8ea, var(--cream) 70%); }
+.greeting-frame { max-width: 560px; margin: 0 auto; }
+.greeting-frame img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 22px 44px -24px rgba(60, 40, 15, .45); }
+.greeting-frame a { display: block; transition: transform .3s; }
+.greeting-frame a:hover { transform: translateY(-3px); }
